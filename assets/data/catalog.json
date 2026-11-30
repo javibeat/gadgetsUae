@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T01:04:05.265Z",
+  "generatedAt": "2026-11-30T01:50:14.740Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,17 +63,17 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20786,
-    "dealOfDay": "meta-quest-3s",
+    "dayIndex": 20787,
+    "dealOfDay": "bambu-lab-a1",
     "trending": [
-      "nothing-phone-4b",
-      "bambu-lab-h2d",
-      "sandisk-switch2-sd",
-      "logitech-mx-keys-s",
-      "galaxy-buds4-pro",
-      "logitech-g325-lightspeed",
-      "anker-555-hub",
-      "anker-maggo-power-bank-2-pro"
+      "mac-mini-m6",
+      "xbox-series-x",
+      "xbox-wireless-controller",
+      "pixel-watch-5",
+      "kobo-clara-colour",
+      "galaxy-a57",
+      "sony-wh-ch730n",
+      "airpods-5"
     ]
   },
   "products": [
