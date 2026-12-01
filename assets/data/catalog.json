@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T01:50:14.740Z",
+  "generatedAt": "2026-12-01T09:17:26.264Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,16 +63,16 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20787,
-    "dealOfDay": "bambu-lab-a1",
+    "dayIndex": 20788,
+    "dealOfDay": "macbook-air-m5",
     "trending": [
       "mac-mini-m6",
-      "xbox-series-x",
-      "xbox-wireless-controller",
+      "playstation-portal",
+      "xbox-series-s",
       "pixel-watch-5",
       "kobo-clara-colour",
-      "galaxy-a57",
-      "sony-wh-ch730n",
+      "galaxy-s26-ultra",
+      "galaxy-buds4-pro",
       "airpods-5"
     ]
   },
