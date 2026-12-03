@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T15:58:29.347Z",
+  "generatedAt": "2026-12-03T20:27:04.697Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,14 +63,14 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20789,
-    "dealOfDay": "jbl-charge-6",
+    "dayIndex": 20791,
+    "dealOfDay": "anker-nano-power-bank-10k",
     "trending": [
-      "mac-mini-m6",
+      "macbook-pro-14-m6",
       "playstation-portal",
       "xbox-series-s",
-      "pixel-watch-5",
-      "kobo-clara-colour",
+      "kindle-2026",
+      "garmin-forerunner-570",
       "galaxy-s26-ultra",
       "galaxy-buds4-pro",
       "airpods-5"
