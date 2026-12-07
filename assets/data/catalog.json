@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T01:31:23.067Z",
+  "generatedAt": "2026-12-07T01:46:19.695Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,17 +63,17 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20793,
-    "dealOfDay": "airpods-5",
+    "dayIndex": 20794,
+    "dealOfDay": "anker-nano-power-bank-10k",
     "trending": [
-      "macbook-pro-14-m6",
-      "playstation-portal",
+      "logitech-g-pro-x-superlight-2",
       "xbox-series-s",
-      "kindle-2026",
-      "garmin-forerunner-570",
-      "galaxy-s26-ultra",
-      "galaxy-buds4-pro",
-      "iphone-duo"
+      "keychron-k2-he",
+      "garmin-fenix-9-pro",
+      "zelda-ocarina-of-time-switch-2",
+      "iphone-air",
+      "meta-quest-3s",
+      "logitech-g502-x-lightspeed"
     ]
   },
   "products": [
