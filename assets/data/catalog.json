@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T08:55:26.459Z",
+  "generatedAt": "2026-12-15T14:55:24.878Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,17 +63,17 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20801,
-    "dealOfDay": "garmin-fenix-9-pro",
+    "dayIndex": 20802,
+    "dealOfDay": "kindle-2026",
     "trending": [
-      "anker-555-hub",
-      "galaxy-watch9",
-      "ray-ban-meta-gen-3",
+      "belkin-ultracharge-pro-3-in-1",
+      "galaxy-watch8-classic",
+      "anker-prime-26k-300w",
       "galaxy-z-fold8-ultra",
-      "roborock-saros-20-sonic",
-      "apple-watch-series-12",
-      "samsung-9100-pro-2tb",
-      "motorola-signature-27"
+      "anker-soundcore-boom-go-3i",
+      "acer-predator-atlas-8",
+      "motorola-signature-27",
+      "tp-link-deco-be63"
     ]
   },
   "products": [
