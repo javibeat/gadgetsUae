@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T01:19:08.145Z",
+  "generatedAt": "2026-12-17T23:23:56.378Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,14 +63,14 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20804,
-    "dealOfDay": "iphone-18-pro-max",
+    "dayIndex": 20805,
+    "dealOfDay": "roborock-saros-20-sonic",
     "trending": [
       "anker-555-hub",
       "galaxy-watch9",
       "ray-ban-meta-gen-3",
       "galaxy-z-fold8-ultra",
-      "roborock-saros-20-sonic",
+      "anker-soundcore-boom-go-3i",
       "apple-watch-series-12",
       "samsung-9100-pro-2tb",
       "motorola-signature-27"
