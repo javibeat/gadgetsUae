@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T09:08:12.302Z",
+  "generatedAt": "2026-12-17T01:19:08.145Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,17 +63,17 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20803,
-    "dealOfDay": "iphone-17e",
+    "dayIndex": 20804,
+    "dealOfDay": "iphone-18-pro-max",
     "trending": [
-      "belkin-ultracharge-pro-3-in-1",
-      "galaxy-watch8-classic",
-      "anker-prime-26k-300w",
-      "pixel-10a",
-      "anker-soundcore-boom-go-3i",
-      "acer-predator-atlas-8",
-      "motorola-signature-27",
-      "tp-link-deco-be63"
+      "anker-555-hub",
+      "galaxy-watch9",
+      "ray-ban-meta-gen-3",
+      "galaxy-z-fold8-ultra",
+      "roborock-saros-20-sonic",
+      "apple-watch-series-12",
+      "samsung-9100-pro-2tb",
+      "motorola-signature-27"
     ]
   },
   "products": [
