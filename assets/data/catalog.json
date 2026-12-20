@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T22:50:37.212Z",
+  "generatedAt": "2026-12-20T23:09:43.555Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,17 +63,17 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20807,
-    "dealOfDay": "ps5-pro",
+    "dayIndex": 20808,
+    "dealOfDay": "airtag-2-4-pack",
     "trending": [
-      "belkin-ultracharge-pro-3-in-1",
-      "galaxy-watch8-classic",
-      "anker-prime-26k-300w",
-      "pixel-10a",
-      "anker-soundcore-boom-go-3i",
-      "acer-predator-atlas-8",
-      "motorola-signature-27",
-      "tp-link-deco-be63"
+      "amazfit-active-3-premium",
+      "gta-6-xbox",
+      "galaxy-a57",
+      "razer-barracuda-x-chroma",
+      "streamdeck-neo",
+      "iphone-18-pro",
+      "xbox-series-x",
+      "roborock-saros-20-sonic"
     ]
   },
   "products": [
