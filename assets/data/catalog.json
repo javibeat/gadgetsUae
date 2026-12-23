@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T00:12:56.273Z",
+  "generatedAt": "2026-12-23T23:59:45.695Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,17 +63,17 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20810,
-    "dealOfDay": "airpods-5",
+    "dayIndex": 20811,
+    "dealOfDay": "airpods-pro-3",
     "trending": [
-      "amazfit-active-3-premium",
+      "ray-ban-meta-gen-3",
       "gta-6-xbox",
       "galaxy-a57",
       "razer-barracuda-x-chroma",
-      "iphone-18-pro-max",
       "streamdeck-neo",
+      "iphone-18-pro",
       "xbox-series-x",
-      "galaxy-tab-s12-ultra"
+      "roborock-saros-20-sonic"
     ]
   },
   "products": [
