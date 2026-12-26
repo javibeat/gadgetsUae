@@ -26,4 +26,4 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: daily catalog feed + sitemap"
-          file_pattern: "assets/data/catalog.json sitemap.xml"
+          file_pattern: "assets/data/catalog.json sitemap.xml index.html deals.html guides.html llms.txt"

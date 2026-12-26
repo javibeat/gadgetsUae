@@ -2,7 +2,7 @@
  * Shared HTML fragments for generated pages (categories, guides).
  * Pure functions, no I/O — unit tested in tests/templates.test.js.
  */
-const V = '8.0';
+const V = '8.1';
 const SITE = 'https://gadgetsdxb.com';
 
 function esc(s) {

@@ -107,6 +107,7 @@ const CATEGORY_PAGES = {
 const GUIDES = [
     {
         slug: 'black-friday-white-friday-uae-2026',
+        ends: '2026-12-01',
         category: null,
         updated: 'November 2026',
         title: 'Black Friday & White Friday UAE 2026: What to Buy on Amazon.ae',
@@ -139,6 +140,7 @@ const GUIDES = [
     },
     {
         slug: 'dubai-shopping-festival-2026-tech-guide',
+        ends: '2027-01-17',
         category: null,
         updated: 'November 2026',
         title: 'Dubai Shopping Festival 2026–27: The Tech Worth Buying',

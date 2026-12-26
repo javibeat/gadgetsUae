@@ -85,6 +85,22 @@
         return (C && C.category(p.category)) || { hue: 220, color: '#1e1b2e', icon: 'spark', label: p.category, page: '/products.html' };
     }
 
+    /** Light WebP copy of a local product photo (made by scripts/build-thumbs.js); null for remote images. */
+    function thumb(src, width) {
+        const m = /^\/?assets\/images\/(.+)$/.exec(src || '');
+        return m ? '/assets/thumbs/' + m[1] + '-' + width + '.webp' : null;
+    }
+
+    /** src/srcset attributes. If a light copy is missing, falls back to the original photo. */
+    function photoAttrs(src, sizes) {
+        const small = thumb(src, THUMB_WIDTHS[0]);
+        if (!small) return 'src="' + esc(src) + '" ';
+        return 'src="' + esc(small) + '" srcset="' + THUMB_WIDTHS.map(w => encodeURI(thumb(src, w)) + ' ' + w + 'w').map(esc).join(', ') + '" sizes="' + sizes + '" data-full="' + esc(src) + '" ';
+    }
+
+    const THUMB_WIDTHS = [480, 960];
+    const FALLBACK = 'if(this.dataset.full){this.removeAttribute(\'srcset\');this.src=this.dataset.full;this.removeAttribute(\'data-full\');return}this.onerror=null;';
+
     const TIER_LABEL = { budget: 'Value pick', mid: 'Sweet spot', premium: 'Premium' };
     const LINK_ATTRS = 'target="_blank" rel="sponsored noopener noreferrer"';
 
@@ -117,7 +133,9 @@
                 container.innerHTML = '<p class="empty-state">' + esc(o.emptyText || 'Nothing here yet.') + '</p>';
                 return [];
             }
-            container.innerHTML = items.map((p, i) => this.createCard(p, { index: i })).join('');
+            // Keep pre-rendered cards when they already show the same products in the same order.
+            const same = container.children.length === items.length && items.every((p, i) => container.children[i].dataset.id === p.id);
+            if (!same) container.innerHTML = items.map((p, i) => this.createCard(p, { index: i })).join('');
             this.bind(container);
             return items;
         }
@@ -128,11 +146,11 @@
         }
 
         media(p, cls) {
-            const c = catInfo(p);
+            const hero = cls === 'cover-img';
             if (p.hasImage) {
                 return '<div class="card-media ' + (cls || '') + (p.imageFit === 'contain' ? ' fit-contain' : '') + '">' +
-                    '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" width="600" height="450" ' +
-                    'onerror="this.onerror=null;this.closest(\'.product-card\')&&this.closest(\'.product-card\').classList.replace(\'has-photo\',\'no-photo\');this.remove();">' +
+                    '<img ' + photoAttrs(p.image, hero ? '(max-width: 960px) 100vw, 560px' : '(max-width: 640px) 46vw, 300px') + 'alt="' + esc(p.title) + '" ' + (hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"') + ' width="600" height="450" ' +
+                    'onerror="' + FALLBACK + 'this.closest(\'.product-card\')&&this.closest(\'.product-card\').classList.replace(\'has-photo\',\'no-photo\');this.remove();">' +
                     this.galleryDots(p.gallery) + '</div>';
             }
             return '<div class="card-media card-visual ' + (cls || '') + '">' +
@@ -176,7 +194,7 @@
         createHero(p, meta) {
             const c = catInfo(p);
             const m = meta || {};
-            return '<article class="cover-hero ' + (p.hasImage ? 'has-photo' : 'no-photo') + '" data-id="' + esc(p.id) + '" style="--hue:' + c.hue + ';--cat:' + c.color + '">' +
+            return '<article class="cover-hero ' + (p.hasImage ? 'has-photo' : 'no-photo') + '" data-id="' + esc(p.id) + '" data-day="' + esc(m.dayLabel || '') + '" style="--hue:' + c.hue + ';--cat:' + c.color + '">' +
                 '<div class="cover-text">' +
                     '<div class="cover-issue">Pick of the day' + (m.dayLabel ? ' · ' + esc(m.dayLabel) : '') + ' · <a href="' + c.page + '">' + esc(c.label) + '</a></div>' +
                     '<h2 class="cover-title"><a href="' + esc(p.url) + '" ' + LINK_ATTRS + ' data-product-id="' + esc(p.id) + '">' + esc(p.model) + '</a></h2>' +
@@ -201,10 +219,26 @@
                 '<small>' + esc(label) + '</small>' +
                 '<h3>' + esc(p.model) + '</h3>' +
                 '<span class="strip-img' + (p.imageFit === 'contain' ? ' fit-contain' : '') + '">' +
-                    (p.hasImage ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" width="400" height="240">' : icon(productIcon(p))) +
+                    (p.hasImage ? '<img ' + photoAttrs(p.image, '(max-width: 960px) 46vw, 280px') + 'alt="' + esc(p.title) + '" loading="lazy" width="400" height="240" onerror="' + FALLBACK + '">' : icon(productIcon(p))) +
                 '</span>' +
                 '<span class="strip-go">View on Amazon.ae ' + icon('arrow') + '</span>' +
             '</a>';
+        }
+
+        /** Home strip: product tiles plus the seasonal promo tile. */
+        createStrip(items, promo) {
+            return items.map(p => this.createTile(p)).join('') +
+                '<a class="strip-tile strip-dark" href="' + esc(promo.href) + '">' +
+                '<small>' + esc(promo.small) + '</small><h3>' + esc(promo.title) + '</h3><p>' + esc(promo.text) + '</p>' +
+                '<span class="strip-go">' + esc(promo.cta) + ' &#8594;</span></a>';
+        }
+
+        /** Category tiles with live counts. */
+        createCategoryTiles(items) {
+            return root.Catalog.CATEGORIES.map(c =>
+                '<a class="cat-tile" href="' + c.page + '" style="--hue:' + c.hue + ';--cat:' + c.color + '">' + icon(c.icon, 'cat-tile-icon') +
+                '<span class="cat-tile-count">' + items.filter(p => p.category === c.key).length + ' picks</span>' +
+                '<strong>' + esc(c.label) + '</strong><small>' + esc(c.tagline) + '</small></a>').join('');
         }
 
         /** Compact row for ranked lists and guides. */
@@ -234,6 +268,8 @@
             const media = dot.closest('.card-media');
             const img = media && media.querySelector('img');
             if (!img) return;
+            img.removeAttribute('srcset');
+            img.removeAttribute('data-full');
             img.src = dot.getAttribute('data-img');
             media.querySelectorAll('.gallery-dot').forEach(d => d.classList.remove('active'));
             dot.classList.add('active');
@@ -271,6 +307,8 @@
             });
         }
 
+        static thumb(src, width) { return thumb(src, width); }
+        static get THUMB_WIDTHS() { return THUMB_WIDTHS; }
         static icon(name, cls) { return icon(name, cls); }
         static productIcon(p) { return productIcon(p); }
     }

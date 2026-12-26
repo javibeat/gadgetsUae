@@ -24,12 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const footer = document.getElementById('footer-include');
-    if (footer && footer.querySelector('footer, a')) {
-        setupNewsletter();
-    } else if (footer) {
+    if (footer && !footer.querySelector('footer, a')) {
         fetch('/footer.html').then(r => r.text()).then(html => {
             footer.innerHTML = html;
-            setupNewsletter();
         }).catch(() => {});
     }
 });
@@ -218,17 +215,6 @@ window.updateFavoriteButtons = function updateFavoriteButtons() {
 };
 
 document.addEventListener('DOMContentLoaded', updateFavoriteButtons);
-
-// ===== NEWSLETTER =====
-function setupNewsletter() {
-    const form = document.querySelector('.footer-newsletter');
-    if (!form) return;
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        alert('Thank you for subscribing! We will keep you updated with the best deals.');
-        form.reset();
-    });
-}
 
 // ===== LAZY IMAGES =====
 document.addEventListener('DOMContentLoaded', () => {

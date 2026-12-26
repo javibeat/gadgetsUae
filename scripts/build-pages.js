@@ -8,6 +8,7 @@ const path = require('path');
 const T = require('./site-templates');
 const { CATEGORY_PAGES, GUIDES } = require('./site-content');
 const Catalog = require('../assets/js/catalog.js');
+const Rotation = require('../assets/js/rotation.js');
 const { CATALOG_ITEMS } = require('../assets/data/catalog-items.js');
 const { discover } = require('./build-images.js');
 
@@ -177,6 +178,12 @@ ${others.map(guideCard).join('\n')}
     });
 }
 
+/** Guides whose sale is over (`ends`, YYYY-MM-DD) go to the end of the list. */
+function seasonalLast(guides) {
+    const over = g => Boolean(g.ends && g.ends < new Date().toISOString().slice(0, 10));
+    return guides.filter(g => !over(g)).concat(guides.filter(over));
+}
+
 function guidesIndex() {
     const main = `
         <div class="container">
@@ -187,7 +194,7 @@ function guidesIndex() {
             </section>
             <section class="section tight">
                 <div class="guides-grid">
-${GUIDES.map(guideCard).join('\n')}
+${seasonalLast(GUIDES).map(guideCard).join('\n')}
                 </div>
             </section>
         </div>`;
@@ -234,6 +241,8 @@ function productsPage() {
 }
 
 function dealsPage() {
+    const now = new Date();
+    const today = Rotation.dealsPicks(catalog, now);
     return T.page({
         title: "Today's Picks — Pick of the Day & Trending Tech in UAE | GadgetsUAE",
         description: "Today's pick of the day plus twelve fresh product picks from Amazon.ae, reshuffled every midnight UAE. Gaming, phones, audio, laptops, smart home and more.",
@@ -241,13 +250,13 @@ function dealsPage() {
         main: `
         <div class="container">
             <section class="page-hero">
-                <div class="eyebrow">Today · <span data-day-label></span></div>
+                <div class="eyebrow">Today · <span data-day-label>${Rotation.dayLabel(now)}</span></div>
                 <h1>Today's picks</h1>
                 <p>A new pick of the day and twelve fresh suggestions every midnight UAE. Prices and stock are live on Amazon.ae.</p>
             </section>
 
             <section class="section tight">
-                <div id="deal-of-day" aria-live="polite"></div>
+                <div id="deal-of-day" aria-live="polite">${cards.createHero(today.deal, { dayLabel: Rotation.dayLabel(now) })}</div>
             </section>
 
             <section class="section tight">
@@ -255,14 +264,14 @@ function dealsPage() {
                     <div class="section-title-row"><h2>Twelve for today</h2><span class="section-tag">Rotates daily</span></div>
                     <a href="/products.html" class="view-all">All products &#8594;</a>
                 </div>
-                <div class="products-grid stagger" id="container-today"></div>
+                <div class="products-grid stagger" id="container-today">${staticCards(today.today)}</div>
             </section>
 
             <section class="section tight">
                 <div class="section-header">
                     <div class="section-title-row"><h2>Trending this week</h2><span class="section-tag">Refreshes Mondays</span></div>
                 </div>
-                <div class="products-grid stagger" id="container-trending"></div>
+                <div class="products-grid stagger" id="container-trending">${staticCards(today.trending)}</div>
             </section>
 
             <section class="section tight">

@@ -19,6 +19,12 @@ function loadLegacy() {
     return new Function(src.replace('window.products = products;', 'return products;'))();
 }
 
+/** Full merged catalog, as the browser builds it. */
+function loadCatalog() {
+    const legacy = loadLegacy();
+    return Catalog.build(CATALOG_ITEMS, legacy, discover(CATALOG_ITEMS.map(p => p.id).concat(legacy.map(p => p.id))));
+}
+
 function absolute(img) {
     if (!img) return null;
     return /^https?:\/\//.test(img) ? img : SITE + '/' + img.replace(/^\//, '');
@@ -49,12 +55,11 @@ function toFeed(catalog, now) {
 }
 
 if (require.main === module) {
-    const legacy = loadLegacy();
-    const catalog = Catalog.build(CATALOG_ITEMS, legacy, discover(CATALOG_ITEMS.map(p => p.id).concat(legacy.map(p => p.id))));
+    const catalog = loadCatalog();
     const feed = toFeed(catalog, new Date());
     const out = path.join(ROOT, 'assets/data/catalog.json');
     fs.writeFileSync(out, JSON.stringify(feed, null, 2) + '\n');
     console.log(`✓ assets/data/catalog.json — ${feed.products.length} products`);
 }
 
-module.exports = { toFeed, loadLegacy, absolute };
+module.exports = { toFeed, loadLegacy, loadCatalog, absolute };

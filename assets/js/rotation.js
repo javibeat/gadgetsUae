@@ -151,5 +151,49 @@
         return (promos || []).find(p => p.from <= today && today <= p.to) || null;
     }
 
-    return { activePromo, dayIndex, weekIndex, hash, rng, seedFor, shuffle, weightedSample, daily, weekly, dealOfDay, trending, spotlight, fresh, related, dailyOrder, dayLabel };
+    // Promos de la tira de portada (fechas UAE). Fuera de temporada se usa DEFAULT_PROMO.
+    const HOME_PROMOS = [
+        { from: '2026-11-01', to: '2026-11-30', href: '/guides/black-friday-white-friday-uae-2026.html',
+          small: 'White Friday 2026', title: 'What to buy before 27 Nov',
+          text: 'Black Friday on Amazon.ae: our shortlist, from GTA VI to AirPods.', cta: 'Read the shortlist' },
+        { from: '2026-12-01', to: '2027-01-17', href: '/guides/dubai-shopping-festival-2026-tech-guide.html',
+          small: 'DSF 2026–27', title: 'Tech worth buying this DSF',
+          text: '4 Dec – 17 Jan: gifts and upgrades to compare before you pay at the mall.', cta: 'Read the guide' }
+    ];
+    const DEFAULT_PROMO = { href: '/guides.html', small: 'Buying guides', title: 'Not sure which one to buy?',
+        text: 'One clear pick per budget, written for UAE shoppers.', cta: 'See the guides' };
+
+    function homePromo(date) { return activePromo(HOME_PROMOS, date) || DEFAULT_PROMO; }
+
+    /** Everything the home page features on a given day. Shared by page.js and the static build. */
+    function homePicks(items, date) {
+        const deal = dealOfDay(items, date);
+        // Strip: the three hottest recent products with photos, each from a different category.
+        const strip = [];
+        const seenCats = new Set(deal ? [deal.category] : []);
+        const pool = fresh(items, 60).filter(p => p.hasImage && (!deal || p.id !== deal.id)).sort((a, b) => b.heat - a.heat);
+        for (const p of pool) {
+            if (strip.length === 3) break;
+            if (seenCats.has(p.category)) continue;
+            seenCats.add(p.category); strip.push(p);
+        }
+        const top = (deal ? [deal.id] : []).concat(strip.map(p => p.id));
+        const trend = trending(items, 8, date, top);
+        const used = new Set(top.concat(trend.map(p => p.id)));
+        const spotlights = {};
+        ['Gaming', 'Mobiles', 'Audio', 'Tech', 'Smart Home'].forEach(key => {
+            spotlights[key] = spotlight(items, key, 4, date, Array.from(used));
+            spotlights[key].forEach(p => used.add(p.id));
+        });
+        return { deal, strip, trending: trend, fresh: fresh(items, 4), spotlights };
+    }
+
+    /** Pick of the day, twelve daily products and weekly trending for deals.html. */
+    function dealsPicks(items, date) {
+        const deal = dealOfDay(items, date);
+        const today = daily(items.filter(p => !deal || p.id !== deal.id), 12, 'today', date);
+        return { deal, today, trending: trending(items, 8, date, today.map(p => p.id).concat(deal ? [deal.id] : [])) };
+    }
+
+    return { homePromo, homePicks, dealsPicks, activePromo, dayIndex, weekIndex, hash, rng, seedFor, shuffle, weightedSample, daily, weekly, dealOfDay, trending, spotlight, fresh, related, dailyOrder, dayLabel };
 });

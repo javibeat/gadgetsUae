@@ -20,7 +20,11 @@
         const obs = new IntersectionObserver(entries => {
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
         }, { threshold: 0.08 });
-        (scope || document).querySelectorAll('.product-card, .cat-tile, .guide-card, .faq-item, .trust-card').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+        (scope || document).querySelectorAll('.product-card, .cat-tile, .guide-card, .faq-item, .trust-card').forEach(el => {
+            // Already on screen: leave it visible instead of hiding it and fading it back in.
+            if (el.getBoundingClientRect().top < root.innerHeight) return;
+            el.classList.add('reveal'); obs.observe(el);
+        });
     }
 
     function startCountdown() {
@@ -43,74 +47,42 @@
     }
 
     /* ---------- HOME ---------- */
-    // Promo de temporada de la tira de portada (fechas UAE). El HTML estático lleva la primera;
-    // a partir de su fecha, la siguiente sustituye a la anterior sola.
-    const HOME_PROMOS = [
-        { from: '2026-11-01', to: '2026-11-30', href: '/guides/black-friday-white-friday-uae-2026.html',
-          small: 'White Friday 2026', title: 'What to buy before 27 Nov',
-          text: 'Black Friday on Amazon.ae: our shortlist, from GTA VI to AirPods.', cta: 'Read the shortlist' },
-        { from: '2026-12-01', to: '2027-01-17', href: '/guides/dubai-shopping-festival-2026-tech-guide.html',
-          small: 'DSF 2026–27', title: 'Tech worth buying this DSF',
-          text: '4 Dec – 17 Jan: gifts and upgrades to compare before you pay at the mall.', cta: 'Read the guide' }
-    ];
-
-    function applyPromo(tile, promo) {
-        if (!tile || !promo) return;
-        tile.setAttribute('href', promo.href);
-        const set = (sel, txt) => { const el = tile.querySelector(sel); if (el) el.textContent = txt; };
-        set('small', promo.small);
-        set('h3', promo.title);
-        set('p', promo.text);
-        set('.strip-go', promo.cta + ' \u2192');
+    // The build writes today's selection into the HTML (scripts/build-home.js). Here we only
+    // re-render what changed since then, so the page does not jump while loading.
+    function renderHero(deal, now) {
+        const wrap = $('#deal-of-day');
+        if (!wrap || !deal) return;
+        const label = R().dayLabel(now);
+        const current = wrap.querySelector('.cover-hero');
+        if (!current || current.dataset.id !== deal.id || current.dataset.day !== label) {
+            wrap.innerHTML = renderer().createHero(deal, { dayLabel: label });
+        }
+        renderer().bind(wrap);
     }
 
     function home() {
         const items = all();
         const r = renderer();
         const now = new Date();
-        const deal = R().dealOfDay(items, now);
-        const heroWrap = $('#deal-of-day');
-        if (heroWrap && deal) { heroWrap.innerHTML = r.createHero(deal, { dayLabel: R().dayLabel(now) }); r.bind(heroWrap); }
+        const picks = R().homePicks(items, now);
+        renderHero(picks.deal, now);
 
-        // Magazine strip: the three hottest recent products with photos, each from a different category.
         const strip = $('#cover-strip');
-        const stripIds = [];
         if (strip) {
-            applyPromo(strip.querySelector('.strip-dark'), R().activePromo(HOME_PROMOS, now));
-            const seenCats = new Set(deal ? [deal.category] : []);
-            const pool = R().fresh(items, 60).filter(p => p.hasImage && (!deal || p.id !== deal.id)).sort((a, b) => b.heat - a.heat);
-            for (const p of pool) {
-                if (stripIds.length === 3) break;
-                if (seenCats.has(p.category)) continue;
-                seenCats.add(p.category); stripIds.push(p.id);
+            const today = R().homePromo(now);
+            const ids = Array.from(strip.querySelectorAll('[data-product-id]'), el => el.dataset.productId).join();
+            const promo = strip.querySelector('.strip-dark');
+            if (ids !== picks.strip.map(p => p.id).join() || !promo || promo.getAttribute('href') !== today.href) {
+                strip.innerHTML = r.createStrip(picks.strip, today);
             }
-            strip.insertAdjacentHTML('afterbegin', stripIds.map(id => r.createTile(items.find(p => p.id === id))).join(''));
         }
 
-        const trending = R().trending(items, 8, now, (deal ? [deal.id] : []).concat(stripIds));
-        r.render('container-trending', { items: trending });
-
-        // Category bento tiles with live counts
+        r.render('container-trending', { items: picks.trending });
         const tiles = $('#category-tiles');
-        if (tiles) {
-            tiles.innerHTML = C().CATEGORIES.map(c => {
-                const n = items.filter(p => p.category === c.key).length;
-                return '<a class="cat-tile" href="' + c.page + '" style="--hue:' + c.hue + ';--cat:' + c.color + '">' +
-                    root.ProductRenderer.icon(c.icon, 'cat-tile-icon') +
-                    '<span class="cat-tile-count">' + n + ' picks</span>' +
-                    '<strong>' + c.label + '</strong><small>' + c.tagline + '</small></a>';
-            }).join('');
-        }
-
-        r.render('container-fresh', { items: R().fresh(items, 4) });
-
-        const used = new Set([deal && deal.id].concat(stripIds, trending.map(p => p.id)));
-        ['Gaming', 'Mobiles', 'Audio', 'Tech', 'Smart Home'].forEach(key => {
-            const id = 'container-' + C().category(key).slug;
-            if (!$('#' + id)) return;
-            const picks = R().spotlight(items, key, 4, now, Array.from(used));
-            picks.forEach(p => used.add(p.id));
-            r.render(id, { items: picks });
+        if (tiles && !tiles.children.length) tiles.innerHTML = r.createCategoryTiles(items);
+        r.render('container-fresh', { items: picks.fresh });
+        Object.keys(picks.spotlights).forEach(key => {
+            r.render('container-' + C().category(key).slug, { items: picks.spotlights[key] });
         });
 
         setText('[data-catalog-count]', String(items.length));
@@ -223,12 +195,10 @@
         const items = all();
         const r = renderer();
         const now = new Date();
-        const deal = R().dealOfDay(items, now);
-        const heroWrap = $('#deal-of-day');
-        if (heroWrap && deal) { heroWrap.innerHTML = r.createHero(deal, { dayLabel: R().dayLabel(now) }); r.bind(heroWrap); }
-        const daily = R().daily(items.filter(p => !deal || p.id !== deal.id), 12, 'today');
-        r.render('container-today', { items: daily });
-        r.render('container-trending', { items: R().trending(items, 8, now, daily.map(p => p.id).concat(deal ? [deal.id] : [])) });
+        const picks = R().dealsPicks(items, now);
+        renderHero(picks.deal, now);
+        r.render('container-today', { items: picks.today });
+        r.render('container-trending', { items: picks.trending });
         setText('[data-day-label]', R().dayLabel(now));
     }
 
