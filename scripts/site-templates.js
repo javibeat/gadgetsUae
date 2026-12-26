@@ -2,7 +2,7 @@
  * Shared HTML fragments for generated pages (categories, guides).
  * Pure functions, no I/O — unit tested in tests/templates.test.js.
  */
-const V = '8.1';
+const V = '8.2';
 const SITE = 'https://gadgetsdxb.com';
 
 function esc(s) {
@@ -132,4 +132,47 @@ ${scripts()}</body>
 `;
 }
 
-module.exports = { V, SITE, esc, isoMonth, head, searchOverlay, scripts, faq, faqJsonLd, breadcrumb, page };
+function guideCard(g) {
+    return `                    <a class="guide-card" href="/guides/${g.slug}.html">
+                        <span class="eyebrow">${g.category ? 'Buying guide' : 'Seasonal guide'}</span>
+                        <h3>${esc(g.title)}</h3>
+                        <p>${esc(g.quick)}</p>
+                        <span class="link">Read the guide &#8594;</span>
+                    </a>`;
+}
+
+const isoDay = date => new Date(date.getTime() + 4 * 3600 * 1000).toISOString().slice(0, 10); // UAE day
+
+/** Guides whose season is over (`ends`, YYYY-MM-DD, UAE) go to the end of the list. */
+function seasonalLast(guides, date = new Date()) {
+    const over = g => Boolean(g.ends && g.ends < isoDay(date));
+    return guides.filter(g => !over(g)).concat(guides.filter(over));
+}
+
+/** The three guides for the home page: the next two seasonal ones, then evergreen guides. */
+function homeGuides(guides, date = new Date()) {
+    const today = isoDay(date);
+    const next = guides.filter(g => g.ends && g.ends >= today).sort((a, b) => a.ends.localeCompare(b.ends)).slice(0, 2);
+    return next.concat(guides.filter(g => !g.ends)).slice(0, 3);
+}
+
+/** Table of dates for the shopping calendar guide. */
+function calendarTable(rows) {
+    if (!rows || !rows.length) return '';
+    const body = rows.slice().sort((a, b) => a.from.localeCompare(b.from))
+        .map(r => `<tr><td>${esc(r.when)}</td><th scope="row">${esc(r.name)}</th><td>${esc(r.buy)}</td></tr>`).join('\n');
+    return `
+        <section class="section tight">
+            <div class="container">
+                <div class="section-header"><h2>The year, date by date</h2></div>
+                <table class="date-table">
+                    <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Good for</th></tr></thead>
+                    <tbody>
+${body}
+                    </tbody>
+                </table>
+            </div>
+        </section>`;
+}
+
+module.exports = { guideCard, seasonalLast, homeGuides, calendarTable, V, SITE, esc, isoMonth, head, searchOverlay, scripts, faq, faqJsonLd, breadcrumb, page };

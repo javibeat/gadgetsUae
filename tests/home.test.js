@@ -7,6 +7,9 @@ const R = require('../assets/js/rotation.js');
 const ProductRenderer = require('../assets/js/product-renderer.js');
 const { loadCatalog } = require('../scripts/build-data.js');
 const { fillSlot, homeSlots } = require('../scripts/build-home.js');
+const T = require('../scripts/site-templates.js');
+const { GUIDES } = require('../scripts/site-content.js');
+const { SEASONAL_GUIDES, SHOPPING_CALENDAR } = require('../scripts/seasonal-content.js');
 const thumbs = require('../scripts/build-thumbs.js');
 
 const catalog = loadCatalog();
@@ -31,10 +34,44 @@ test('dealsPicks follows the given date and leaves out the pick of the day', () 
     assert.notDeepEqual(d.today, R.dealsPicks(catalog, new Date('2026-12-27T10:00:00Z')).today);
 });
 
-test('homePromo is seasonal and falls back to the buying guides', () => {
-    assert.match(R.homePromo(new Date('2026-11-20T10:00:00Z')).href, /white-friday/);
-    assert.match(R.homePromo(now).href, /dubai-shopping-festival/);
-    assert.equal(R.homePromo(new Date('2027-01-18T10:00:00Z')).href, '/guides.html');
+test('homePromo follows the UAE calendar and falls back to the buying guides', () => {
+    const on = day => R.homePromo(new Date(day + 'T10:00:00Z'));
+    assert.match(on('2026-12-26').href, /three-kings/);
+    assert.match(on('2027-01-07').href, /dubai-shopping-festival/);
+    assert.match(on('2027-02-10').href, /ramadan-eid/);
+    assert.match(on('2027-03-21').href, /mothers-day/);
+    assert.match(on('2027-08-15').href, /best-laptop/);
+    assert.equal(on('2027-09-15').href, '/guides.html');
+    assert.equal(on('2028-06-01').href, '/guides.html');
+});
+
+test('home promos are ordered, never overlap and link to real guides', () => {
+    const slugs = new Set(GUIDES.map(g => '/guides/' + g.slug + '.html'));
+    R.HOME_PROMOS.forEach((p, i) => {
+        assert.ok(p.from <= p.to, p.title);
+        if (i) assert.ok(R.HOME_PROMOS[i - 1].to < p.from, 'overlap: ' + p.title);
+        assert.ok(slugs.has(p.href), 'no guide for ' + p.href);
+    });
+});
+
+test('seasonal guides: finished ones go last and the home shows the next ones', () => {
+    const guides = [{ slug: 'a', ends: '2027-01-06' }, { slug: 'b', ends: '2027-03-14' }, { slug: 'c' }, { slug: 'd' }, { slug: 'e', ends: '2027-01-17' }];
+    const ids = list => list.map(g => g.slug).join('');
+    assert.equal(ids(T.seasonalLast(guides, new Date('2027-01-06T19:00:00Z'))), 'abcde');
+    assert.equal(ids(T.seasonalLast(guides, new Date('2027-01-06T20:30:00Z'))), 'bcdea'); // already the 7th in the UAE
+    assert.equal(ids(T.homeGuides(guides, new Date('2026-12-26T10:00:00Z'))), 'aec');
+    assert.equal(ids(T.homeGuides(guides, new Date('2027-06-01T10:00:00Z'))), 'cd');
+    assert.equal(T.calendarTable(undefined), '');
+});
+
+test('seasonal content has no prices, no year in the address and valid dates', () => {
+    for (const g of SEASONAL_GUIDES) {
+        assert.ok(!/AED|Dh\s?\d|\$\d|\d+\s?%/.test(JSON.stringify(g)), g.slug + ': prices');
+        assert.ok(!/20\d\d/.test(g.slug), g.slug + ': year in slug');
+        assert.ok(g.description.length <= 165, g.slug + ': description ' + g.description.length);
+        assert.ok(g.faq.length >= 3);
+    }
+    for (const e of SHOPPING_CALENDAR) assert.ok(!Number.isNaN(Date.parse(e.from)) && e.when && e.name && e.buy, e.name);
 });
 
 test('fillSlot replaces only its slot, is idempotent and fails when missing', () => {

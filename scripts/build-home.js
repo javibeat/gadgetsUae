@@ -12,6 +12,9 @@ const Rotation = require('../assets/js/rotation.js');
 globalThis.Catalog = Catalog;
 const ProductRenderer = require('../assets/js/product-renderer.js');
 
+const T = require('./site-templates');
+const { GUIDES } = require('./site-content');
+
 const FILE = path.join(__dirname, '..', 'index.html');
 
 /** Replace the content between a slot's markers. Throws if the slot is missing. */
@@ -32,7 +35,8 @@ function homeSlots(catalog, now) {
         'cover-strip': r.createStrip(picks.strip, Rotation.homePromo(now)),
         'container-trending': cards(picks.trending),
         'category-tiles': r.createCategoryTiles(catalog),
-        'container-fresh': cards(picks.fresh)
+        'container-fresh': cards(picks.fresh),
+        'home-guides': '\n' + T.homeGuides(GUIDES, now).map(T.guideCard).join('\n') + '\n'
     };
     for (const [key, list] of Object.entries(picks.spotlights)) slots['container-' + Catalog.category(key).slug] = cards(list);
     return slots;

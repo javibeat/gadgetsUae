@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const T = require('./site-templates');
 const { CATEGORY_PAGES, GUIDES } = require('./site-content');
+const { SHOPPING_CALENDAR } = require('./seasonal-content');
 const Catalog = require('../assets/js/catalog.js');
 const Rotation = require('../assets/js/rotation.js');
 const { CATALOG_ITEMS } = require('../assets/data/catalog-items.js');
@@ -74,7 +75,7 @@ ${guides.length ? `
             <div class="container">
                 <div class="section-header"><h2>Buying guides</h2><a href="/guides.html" class="view-all">All guides &#8594;</a></div>
                 <div class="guides-grid">
-${guides.map(g => guideCard(g)).join('\n')}
+${guides.map(g => T.guideCard(g)).join('\n')}
                 </div>
             </div>
         </section>` : ''}
@@ -88,15 +89,6 @@ ${T.faq(content.faq)}`;
         bodyAttrs: `data-page="category" data-category="${cat.key}"`,
         main
     });
-}
-
-function guideCard(g) {
-    return `                    <a class="guide-card" href="/guides/${g.slug}.html">
-                        <span class="eyebrow">${g.category ? 'Buying guide' : 'Seasonal guide'}</span>
-                        <h3>${T.esc(g.title)}</h3>
-                        <p>${T.esc(g.quick)}</p>
-                        <span class="link">Read the guide &#8594;</span>
-                    </a>`;
 }
 
 /* ---------- Guide pages ---------- */
@@ -120,7 +112,7 @@ function guidePage(g) {
     const cat = g.category ? Catalog.category(g.category) : ALL_CATEGORIES;
     const missing = g.picks.filter(p => !byId[p.id]).map(p => p.id);
     if (missing.length) throw new Error(`Guide ${g.slug} references unknown products: ${missing.join(', ')}`);
-    const others = GUIDES.filter(x => x.slug !== g.slug).slice(0, 3);
+    const others = T.seasonalLast(GUIDES).filter(x => x.slug !== g.slug).slice(0, 3);
     const itemList = {
         '@context': 'https://schema.org', '@type': 'ItemList', name: g.title,
         itemListElement: g.picks.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: byId[p.id].title, url: byId[p.id].url }))
@@ -138,7 +130,7 @@ function guidePage(g) {
                 <div class="quick-answer"><strong>Quick answer</strong><span>${T.esc(g.quick)}</span></div>
             </div>
         </section>
-
+${T.calendarTable(g.calendar)}
         <section class="section tight">
             <div class="container guide-picks">
 ${g.picks.map((p, i) => `                <div class="guide-pick">
@@ -163,7 +155,7 @@ ${T.faq(g.faq)}
             <div class="container">
                 <div class="section-header"><h2>Other guides</h2><a href="/guides.html" class="view-all">All guides &#8594;</a></div>
                 <div class="guides-grid">
-${others.map(guideCard).join('\n')}
+${others.map(T.guideCard).join('\n')}
                 </div>
             </div>
         </section>`;
@@ -178,12 +170,6 @@ ${others.map(guideCard).join('\n')}
     });
 }
 
-/** Guides whose sale is over (`ends`, YYYY-MM-DD) go to the end of the list. */
-function seasonalLast(guides) {
-    const over = g => Boolean(g.ends && g.ends < new Date().toISOString().slice(0, 10));
-    return guides.filter(g => !over(g)).concat(guides.filter(over));
-}
-
 function guidesIndex() {
     const main = `
         <div class="container">
@@ -194,7 +180,7 @@ function guidesIndex() {
             </section>
             <section class="section tight">
                 <div class="guides-grid">
-${seasonalLast(GUIDES).map(guideCard).join('\n')}
+${T.seasonalLast(GUIDES).map(T.guideCard).join('\n')}
                 </div>
             </section>
         </div>`;
@@ -342,13 +328,6 @@ function latestPosts(limit = 8) {
 function llmsTxt() {
     const fresh = catalog.filter(p => p.added === catalog.map(x => x.added).sort().pop())
         .sort((a, b) => b.heat - a.heat).slice(0, 12);
-    // The Black Friday block disappears by itself after the sale (the nightly build regenerates this file).
-    const seasonal = Date.now() < Date.UTC(2026, 11, 2) ? `## Seasonal: Black Friday / White Friday 2026
-- Black Friday 2026 is on Friday 27 November; Cyber Monday is 30 November.
-- Amazon.ae calls its sale "White Friday"; in 2025 it ran 20–30 November and 2026 is expected to be similar.
-- Guide: ${T.SITE}/guides/black-friday-white-friday-uae-2026.html
-
-` : '';
     const faqs = GUIDES.flatMap(g => g.faq || []).concat(Object.values(CATEGORY_PAGES).flatMap(c => c.faq || []));
     return `# GadgetsUAE
 
@@ -356,11 +335,14 @@ function llmsTxt() {
 
 GadgetsUAE (https://gadgetsdxb.com) is an independent Amazon Associates site. We do not sell anything: every product links to its live Amazon.ae page, where price, stock and delivery are shown. We never publish prices because they change by the hour.
 
-${seasonal}## Newest additions
+## Newest additions
 ${fresh.map(p => `- ${p.title} (${p.category}) — ${p.blurb}`).join('\n')}
 
 ## Buying guides
-${GUIDES.map(g => `- [${g.title}](${T.SITE}/guides/${g.slug}.html): ${g.quick}`).join('\n')}
+${T.seasonalLast(GUIDES).map(g => `- [${g.title}](${T.SITE}/guides/${g.slug}.html): ${g.quick}`).join('\n')}
+
+## UAE shopping calendar
+${SHOPPING_CALENDAR.map(e => `- ${e.when}: ${e.name}`).join('\n')}
 
 ## Latest articles
 ${latestPosts()}

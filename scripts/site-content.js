@@ -104,6 +104,8 @@ const CATEGORY_PAGES = {
     }
 };
 
+const { SEASONAL_GUIDES } = require('./seasonal-content');
+
 const GUIDES = [
     {
         slug: 'black-friday-white-friday-uae-2026',
@@ -142,7 +144,7 @@ const GUIDES = [
         slug: 'dubai-shopping-festival-2026-tech-guide',
         ends: '2027-01-17',
         category: null,
-        updated: 'November 2026',
+        updated: 'December 2026',
         title: 'Dubai Shopping Festival 2026–27: The Tech Worth Buying',
         seoTitle: 'Dubai Shopping Festival 2026-27: Tech Worth Buying',
         description: 'DSF 2026–27 runs from 4 December 2026 to 17 January 2027. The phones, consoles, headphones and gifts worth checking, and how to compare mall deals with Amazon.ae.',
@@ -163,7 +165,7 @@ const GUIDES = [
             { id: 'anker-nano-power-bank-10k', why: 'Long days at the Global Village, the beach or the airport drain phones fast. Small enough for any pocket and a good stocking filler.' }
         ],
         faq: [
-            { q: 'When is the Dubai Shopping Festival 2026–27?', a: 'DSF 2026–27 runs from 4 December 2026 to 17 January 2027. It is the 32nd edition and, at 45 days, the longest so far. Check visitdubai.com for the official programme.' },
+            { q: 'When is the Dubai Shopping Festival 2026–27?', a: 'DSF 2026–27 runs from 4 December 2026 to 17 January 2027, and the store sale season continues until 31 January. It is the 32nd edition and, at 45 days, the longest so far. Check visitdubai.com for the official programme.' },
             { q: 'Are there online deals during DSF?', a: 'Most DSF offers happen in Dubai malls and stores, and some retailers run matching online offers. Prices on Amazon.ae change all the time, so the easiest check is to open the product on Amazon.ae before paying in a store.' },
             { q: 'Is DSF a good time to buy a new iPhone?', a: 'New iPhones rarely get big discounts. During DSF the savings usually come from bank instalment plans, cashback offers and trade-in credit, so compare the total cost of each offer, not only the price.' },
             { q: 'Do products bought in Dubai have a UAE warranty?', a: 'Buy from the official brand store or an authorised seller and check that the box or listing says UAE or Middle East version. That version is covered by the local warranty.' },
@@ -375,5 +377,8 @@ const GUIDES = [
         ]
     }
 ];
+
+// Seasonal guides first: they are what people look for right now.
+GUIDES.unshift(...SEASONAL_GUIDES);
 
 module.exports = { CATEGORY_PAGES, GUIDES };
