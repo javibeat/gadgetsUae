@@ -2810,7 +2810,7 @@ const CATALOG_ITEMS = [
     sub: 'Laptop',
     tier: 'premium',
     tags: ['acer', 'ultralight', 'oled', 'laptop'],
-    blurb: 'A 799g 14-inch OLED laptop, lighter than most tablets and built for carrying everywhere.',
+    blurb: 'A 14-inch OLED laptop that weighs just 799g, easy to carry between home, office and flights.',
     specs: ['799g', '14in 3K OLED', 'Intel Core 7'],
     query: 'Acer Swift Blade 14 laptop',
     asin: null,

@@ -47,6 +47,16 @@ function ogImage(html, pageUrl) {
     try { return new URL(src, pageUrl).href; } catch (e) { return null; }
 }
 
+const MIN_SUBJECT = 400;
+
+/** Longest side in px of what is left after removing the plain background around the product. */
+async function subjectSize(input) {
+    try {
+        const { info } = await sharp(input).trim().toBuffer({ resolveWithObject: true });
+        return Math.max(info.width, info.height);
+    } catch (e) { return 0; } // nothing but background
+}
+
 async function main() {
     const [id, url, flag] = process.argv.slice(2);
     if (!id || !url) die('usage: fetch-image.js <id> <url> [--image]');
@@ -69,6 +79,9 @@ async function main() {
     try { meta = await sharp(tmp).metadata(); } catch (e) { fs.unlinkSync(tmp); die('downloaded file is not an image: ' + imgUrl); }
     if (!meta.width || meta.width < 500) { fs.unlinkSync(tmp); die(`image too small (${meta.width}x${meta.height}): ${imgUrl}`); }
 
+    const subject = await subjectSize(tmp);
+    if (subject < MIN_SUBJECT) { fs.unlinkSync(tmp); die(`product too small inside the photo (${subject}px, needs ${MIN_SUBJECT}px): ${imgUrl}`); }
+
     const existing = fs.readdirSync(dir).filter(f => /^\d+\.(jpe?g|png|webp)$/i.test(f)).length;
     const base = path.join(dir, String(existing + 1));
     const pipeline = sharp(tmp).rotate().resize({ width: 1400, height: 1400, fit: 'inside', withoutEnlargement: true });
@@ -84,4 +97,6 @@ async function main() {
     console.log(`✓ ${id} → ${path.relative(ROOT, dest)} (${final.width}x${final.height}, ${Math.round(fs.statSync(dest).size / 1024)} KB) from ${imgUrl}`);
 }
 
-main().catch(e => die(e.message));
+if (require.main === module) main().catch(e => die(e.message));
+
+module.exports = { subjectSize, MIN_SUBJECT };

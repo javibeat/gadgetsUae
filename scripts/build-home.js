@@ -25,6 +25,11 @@ function fillSlot(html, id, content) {
     return html.slice(0, start + open.length) + content + html.slice(end);
 }
 
+/** Keep the product count of the static page in step with the catalog. */
+function fillCount(html, count) {
+    return html.replace(/(<strong data-catalog-count>)\d+/, (_, tag) => tag + count);
+}
+
 /** @returns {Object<string,string>} container id → markup for the given day */
 function homeSlots(catalog, now) {
     const r = new ProductRenderer(catalog);
@@ -44,10 +49,11 @@ function homeSlots(catalog, now) {
 
 if (require.main === module) {
     const { loadCatalog } = require('./build-data.js');
-    const slots = homeSlots(loadCatalog(), new Date());
+    const catalog = loadCatalog();
+    const slots = homeSlots(catalog, new Date());
     const html = Object.entries(slots).reduce((h, [id, content]) => fillSlot(h, id, content), fs.readFileSync(FILE, 'utf8'));
-    fs.writeFileSync(FILE, html);
+    fs.writeFileSync(FILE, fillCount(html, catalog.length));
     console.log(`✓ index.html — ${Object.keys(slots).length} sections pre-rendered`);
 }
 
-module.exports = { fillSlot, homeSlots };
+module.exports = { fillSlot, fillCount, homeSlots };

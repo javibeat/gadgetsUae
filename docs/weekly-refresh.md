@@ -52,6 +52,7 @@ keeps the UAE festival and sales content current (step 6), and publishes everyth
      heat: 78                           // 60–85 for trending items
    },
    ```
+   The blurb and specs state only facts found on the manufacturer's page. No comparisons ("lighter than most…", "the best").
    Keep the file valid JS (single quotes, escape apostrophes as `\'`).
 
 4. **Official photo for each new product**
@@ -66,6 +67,7 @@ keeps the UAE festival and sales content current (step 6), and publishes everyth
    its `assets/images/<id>/` folder, pick another trending product instead, and list the dropped one in the report.
    Tip: when `fetch-image.js` finds no og:image (Shopify stores, JS-heavy sites), try `<product-url>.json` on Shopify
    stores or the brand's other regional sites, then pass the direct image URL with `--image`.
+   The product must be large and complete in the photo: reject shots where it is tiny or cropped.
    The photo must show only the product itself (no bundled accessories, no dark lifestyle scenes).
 
 5. **Keep the catalog fresh, not bloated**
