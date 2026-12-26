@@ -9,6 +9,9 @@ const CATALOG_IMAGES = {
   "acer-predator-atlas-8": [
     "/assets/images/acer-predator-atlas-8/1.webp"
   ],
+  "acer-swift-blade-14": [
+    "/assets/images/acer-swift-blade-14/1.webp"
+  ],
   "airpods-5": [
     "/assets/images/airpods-5/1.webp"
   ],
@@ -35,6 +38,9 @@ const CATALOG_IMAGES = {
   ],
   "anker-maggo-power-bank-2-pro": [
     "/assets/images/anker-maggo-power-bank-2-pro/1.webp"
+  ],
+  "anker-magstand-charging-station": [
+    "/assets/images/anker-magstand-charging-station/1.webp"
   ],
   "anker-nano-65w": [
     "/assets/images/anker-nano-65w/1.webp"
@@ -221,6 +227,9 @@ const CATALOG_IMAGES = {
   ],
   "gta-6-xbox": [
     "/assets/images/gta-6-xbox/1.webp"
+  ],
+  "huawei-watch-air": [
+    "/assets/images/huawei-watch-air/1.jpg"
   ],
   "huawei-watch-gt-7": [
     "/assets/images/huawei-watch-gt-7/1.webp"
@@ -437,6 +446,9 @@ const CATALOG_IMAGES = {
   ],
   "samsung-galaxy-s26-fe": [
     "/assets/images/samsung-galaxy-s26-fe/1.webp"
+  ],
+  "samsung-galaxy-watch-ultra2": [
+    "/assets/images/samsung-galaxy-watch-ultra2/1.webp"
   ],
   "samsung-odyssey-g5-27": [
     "/assets/images/samsung-odyssey-g5-27/1.webp"

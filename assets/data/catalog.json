@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T06:31:58.736Z",
+  "generatedAt": "2026-12-26T06:51:10.506Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -31,7 +31,7 @@
       "slug": "tech",
       "label": "Computers & Tech",
       "page": "https://gadgetsdxb.com/tech.html",
-      "count": 28
+      "count": 29
     },
     {
       "key": "Smart Home",
@@ -45,14 +45,14 @@
       "slug": "wearables",
       "label": "Wearables",
       "page": "https://gadgetsdxb.com/wearables.html",
-      "count": 18
+      "count": 20
     },
     {
       "key": "Accessories",
       "slug": "accessories",
       "label": "Accessories",
       "page": "https://gadgetsdxb.com/accessories.html",
-      "count": 15
+      "count": 16
     },
     {
       "key": "3D Printing",
@@ -64,16 +64,16 @@
   ],
   "rotation": {
     "dayIndex": 20813,
-    "dealOfDay": "kindle-2026",
+    "dealOfDay": "jbl-charge-6",
     "trending": [
       "ray-ban-meta-gen-3",
       "gta-6-xbox",
       "galaxy-a57",
       "razer-barracuda-x-chroma",
+      "huawei-watch-air",
       "streamdeck-neo",
       "iphone-18-pro",
-      "xbox-series-x",
-      "roborock-saros-20-sonic"
+      "xbox-series-x"
     ]
   },
   "products": [
@@ -4763,6 +4763,110 @@
       "image": "https://gadgetsdxb.com/assets/images/fitbit-air/1.jpg",
       "added": "2026-11",
       "heat": 74
+    },
+    {
+      "id": "huawei-watch-air",
+      "brand": "Huawei",
+      "model": "Watch Air",
+      "title": "Huawei Watch Air Titanium Smartwatch",
+      "category": "Wearables",
+      "sub": "Smartwatch",
+      "tier": "premium",
+      "tags": [
+        "huawei",
+        "titanium",
+        "smartwatch",
+        "lightweight"
+      ],
+      "blurb": "A 6.9mm titanium smartwatch at 27g: Huawei's thinnest and lightest watch so far.",
+      "specs": [
+        "Titanium case",
+        "27g weight",
+        "AMOLED screen"
+      ],
+      "url": "https://www.amazon.ae/s?k=Huawei%20Watch%20Air%20titanium%20smartwatch&tag=gadgetsdxb-21",
+      "asin": null,
+      "image": "https://gadgetsdxb.com/assets/images/huawei-watch-air/1.jpg",
+      "added": "2026-12",
+      "heat": 76
+    },
+    {
+      "id": "acer-swift-blade-14",
+      "brand": "Acer",
+      "model": "Swift Blade 14",
+      "title": "Acer Swift Blade 14 Ultralight OLED Laptop",
+      "category": "Tech",
+      "sub": "Laptop",
+      "tier": "premium",
+      "tags": [
+        "acer",
+        "ultralight",
+        "oled",
+        "laptop"
+      ],
+      "blurb": "A 799g 14-inch OLED laptop, lighter than most tablets and built for carrying everywhere.",
+      "specs": [
+        "799g",
+        "14in 3K OLED",
+        "Intel Core 7"
+      ],
+      "url": "https://www.amazon.ae/s?k=Acer%20Swift%20Blade%2014%20laptop&tag=gadgetsdxb-21",
+      "asin": null,
+      "image": "https://gadgetsdxb.com/assets/images/acer-swift-blade-14/1.webp",
+      "added": "2026-12",
+      "heat": 72
+    },
+    {
+      "id": "samsung-galaxy-watch-ultra2",
+      "brand": "Samsung",
+      "model": "Watch Ultra2",
+      "title": "Samsung Galaxy Watch Ultra2 Titanium Smartwatch",
+      "category": "Wearables",
+      "sub": "Smartwatch",
+      "tier": "premium",
+      "tags": [
+        "samsung",
+        "titanium",
+        "smartwatch",
+        "rugged"
+      ],
+      "blurb": "A titanium sports watch with a brighter display, faster charging and dive-ready water resistance.",
+      "specs": [
+        "Titanium body",
+        "5000-nit screen",
+        "IP69K rated"
+      ],
+      "url": "https://www.amazon.ae/s?k=Samsung%20Galaxy%20Watch%20Ultra2&tag=gadgetsdxb-21",
+      "asin": null,
+      "image": "https://gadgetsdxb.com/assets/images/samsung-galaxy-watch-ultra2/1.webp",
+      "added": "2026-12",
+      "heat": 71
+    },
+    {
+      "id": "anker-magstand-charging-station",
+      "brand": "Anker",
+      "model": "MagStand",
+      "title": "Anker MagStand 3-in-1 Qi2 Wireless Charging Station",
+      "category": "Accessories",
+      "sub": "Wireless Charger",
+      "tier": "premium",
+      "tags": [
+        "anker",
+        "magsafe",
+        "wireless-charger",
+        "qi2"
+      ],
+      "blurb": "A 3-in-1 Qi2 charging stand with an active cooling fan and a retractable cable for phone, watch and buds.",
+      "specs": [
+        "25W Qi2",
+        "Active cooling",
+        "3-in-1 stand"
+      ],
+      "url": "https://www.amazon.ae/s?k=Anker%20MagStand%20wireless%20charging%20station&tag=gadgetsdxb-21",
+      "asin": null,
+      "image": "https://gadgetsdxb.com/assets/images/anker-magstand-charging-station/1.webp",
+      "added": "2026-12",
+      "heat": 68
     }
   ]
 }
