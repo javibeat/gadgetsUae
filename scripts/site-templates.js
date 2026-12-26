@@ -133,11 +133,11 @@ ${scripts()}</body>
 }
 
 function guideCard(g) {
-    return `                    <a class="guide-card" href="/guides/${g.slug}.html">
-                        <span class="eyebrow">${g.category ? 'Buying guide' : 'Seasonal guide'}</span>
+    return `                    <a class="guide-card" href="${g.href || `/guides/${g.slug}.html`}">
+                        <span class="eyebrow">${esc(g.eyebrow || (g.category ? 'Buying guide' : 'Seasonal guide'))}</span>
                         <h3>${esc(g.title)}</h3>
                         <p>${esc(g.quick)}</p>
-                        <span class="link">Read the guide &#8594;</span>
+                        <span class="link">Read the ${g.href ? 'article' : 'guide'} &#8594;</span>
                     </a>`;
 }
 

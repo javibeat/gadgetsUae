@@ -95,7 +95,17 @@ keeps the UAE festival and sales content current (step 6), and publishes everyth
      religious occasions: helpful for the home and gifts, never pushy.
    - If you add or move promos, update the dates checked in `tests/home.test.js` to match; never delete a test to pass.
 
-7. **Verify and publish**
+7. **Blog** (`posts/*.html`, index in `blog.html`)
+   - Every week: fix what has expired (a "coming soon" that is already out, a "best" that has a newer model, past sales) and
+     set `dateModified`. Older models keep their article with the "Newer model available" note.
+   - On the first Monday of the month, write at most ONE new article about something UAE shoppers are searching for now.
+     Copy the structure of the newest post (head, both JSON-LD blocks, quick answer, FAQ), add its card first in `blog.html`
+     and use `datePublished` of today: the home page picks up the newest article by itself.
+   - Facts only, with links to the sources. Never write in first person, never claim we tested, own or built something, no invented
+     quotes or ratings. The owner's own projects are written only with material the owner has provided.
+   - Keep existing affiliate links exactly as they are.
+
+8. **Verify and publish**
    ```bash
    npm test && npm run build
    git add -A
@@ -105,5 +115,5 @@ keeps the UAE festival and sales content current (step 6), and publishes everyth
    If only the seasonal content changed, use the message `seasonal: <what changed> (<YYYY-MM-DD>)`.
    The commit message body should list the added ids. The nightly GitHub Action will refresh the JSON feed afterwards.
 
-8. **Report** (final message): seasonal changes with their sources, the products added (id, category, photo source), anything removed, and any product
+9. **Report** (final message): seasonal changes with their sources, the products added (id, category, photo source), anything removed, and any product
    you researched but skipped and why.

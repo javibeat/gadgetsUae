@@ -25,13 +25,34 @@ function fillSlot(html, id, content) {
     return html.slice(0, start + open.length) + content + html.slice(end);
 }
 
+/** Newest blog article (by datePublished) as a home card, or null when there is none. */
+function latestPost(posts) {
+    const meta = (html, re) => (html.match(re) || [])[1] || '';
+    const list = posts.map(({ slug, html }) => ({
+        href: `/posts/${slug}.html`,
+        eyebrow: 'New on the blog',
+        title: decode(meta(html, /<h1>([^<]+)<\/h1>/)),
+        quick: decode(meta(html, /class="post-excerpt">([^<]+)</)),
+        date: meta(html, /"datePublished":\s*"([0-9-]+)/)
+    })).filter(p => p.title && p.date);
+    return list.sort((a, b) => b.date.localeCompare(a.date) || a.href.localeCompare(b.href))[0] || null;
+}
+
+const decode = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+
+function readPosts() {
+    const dir = path.join(__dirname, '..', 'posts');
+    return fs.readdirSync(dir).filter(f => f.endsWith('.html'))
+        .map(f => ({ slug: f.replace(/\.html$/, ''), html: fs.readFileSync(path.join(dir, f), 'utf8') }));
+}
+
 /** Keep the product count of the static page in step with the catalog. */
 function fillCount(html, count) {
     return html.replace(/(<strong data-catalog-count>)\d+/, (_, tag) => tag + count);
 }
 
 /** @returns {Object<string,string>} container id → markup for the given day */
-function homeSlots(catalog, now) {
+function homeSlots(catalog, now, post = null) {
     const r = new ProductRenderer(catalog);
     const picks = Rotation.homePicks(catalog, now);
     const cards = list => list.map((p, i) => r.createCard(p, { index: i })).join('');
@@ -41,7 +62,7 @@ function homeSlots(catalog, now) {
         'container-trending': cards(picks.trending),
         'category-tiles': r.createCategoryTiles(catalog),
         'container-fresh': cards(picks.fresh),
-        'home-guides': '\n' + T.homeGuides(GUIDES, now).map(T.guideCard).join('\n') + '\n'
+        'home-guides': '\n' + T.homeGuides(GUIDES, now).slice(0, post ? 2 : 3).concat(post || []).map(T.guideCard).join('\n') + '\n'
     };
     for (const [key, list] of Object.entries(picks.spotlights)) slots['container-' + Catalog.category(key).slug] = cards(list);
     return slots;
@@ -50,10 +71,10 @@ function homeSlots(catalog, now) {
 if (require.main === module) {
     const { loadCatalog } = require('./build-data.js');
     const catalog = loadCatalog();
-    const slots = homeSlots(catalog, new Date());
+    const slots = homeSlots(catalog, new Date(), latestPost(readPosts()));
     const html = Object.entries(slots).reduce((h, [id, content]) => fillSlot(h, id, content), fs.readFileSync(FILE, 'utf8'));
     fs.writeFileSync(FILE, fillCount(html, catalog.length));
     console.log(`✓ index.html — ${Object.keys(slots).length} sections pre-rendered`);
 }
 
-module.exports = { fillSlot, fillCount, homeSlots };
+module.exports = { fillSlot, fillCount, latestPost, homeSlots };
