@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T23:26:22.806Z",
+  "generatedAt": "2026-12-27T23:32:20.213Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,17 +63,17 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20814,
-    "dealOfDay": "macbook-air-m5",
+    "dayIndex": 20815,
+    "dealOfDay": "ipad-pro-m5",
     "trending": [
-      "ray-ban-meta-gen-3",
-      "gta-6-xbox",
+      "procontroller",
+      "iphone-17e",
+      "dell-u2725qe",
+      "8bitdo-ultimate-3e",
+      "roborock-qrevo-curv-2-pro",
       "galaxy-a57",
-      "razer-barracuda-x-chroma",
-      "huawei-watch-air",
-      "streamdeck-neo",
-      "iphone-18-pro",
-      "xbox-series-x"
+      "nothing-phone-4a",
+      "meta-quest-3s"
     ]
   },
   "products": [
