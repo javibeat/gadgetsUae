@@ -1,13 +1,17 @@
 # GadgetsUAE
 
-> Hand-picked tech on Amazon.ae for shoppers in the United Arab Emirates (Dubai, Abu Dhabi, Sharjah and every emirate). 185 curated products, buying guides and a pick of the day that rotates daily.
+> Hand-picked tech on Amazon.ae for shoppers in the United Arab Emirates (Dubai, Abu Dhabi, Sharjah and every emirate). 189 curated products, buying guides and a pick of the day that rotates daily.
 
 GadgetsUAE (https://gadgetsdxb.com) is an independent Amazon Associates site. We do not sell anything: every product links to its live Amazon.ae page, where price, stock and delivery are shown. We never publish prices because they change by the hour.
 
 ## Newest additions
 - Huawei Watch Air Titanium Smartwatch (Wearables) — A 6.9mm titanium smartwatch at 27g: Huawei's thinnest and lightest watch so far.
+- Nothing Ear (note) Wireless Earbuds with Recording Case (Audio) — Earbuds with a case that can record audio up to 5 metres away and turn it into notes.
+- Honor Magic9 Pro Max 5G Smartphone (Mobiles) — A flagship phone with dual 200MP ARRI-tuned cameras and an 8,000mAh battery with fast charging.
+- Bambu Lab P3C Multi-Material 3D Printer (3D Printing) — A desktop 3D printer with a 7-slot tool changer for multi-material and multi-colour prints.
 - Acer Swift Blade 14 Ultralight OLED Laptop (Tech) — A 14-inch OLED laptop that weighs just 799g, easy to carry between home, office and flights.
 - Samsung Galaxy Watch Ultra2 Titanium Smartwatch (Wearables) — A titanium sports watch with a brighter display, faster charging and dive-ready water resistance.
+- 8BitDo GC Bluetooth Gamepad for Switch and PC (Gaming) — A GameCube-style wireless controller for Switch, Switch 2 and PC, with TMR joysticks and a D-pad.
 - Anker MagStand 3-in-1 Qi2 Wireless Charging Station (Accessories) — A 3-in-1 Qi2 charging stand with an active cooling fan and a retractable cable for phone, watch and buds.
 
 ## Buying guides
