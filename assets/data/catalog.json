@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T00:54:58.108Z",
+  "generatedAt": "2027-01-01T01:14:44.868Z",
   "site": "https://gadgetsdxb.com",
   "disclosure": "As an Amazon Associate, GadgetsUAE earns from qualifying purchases.",
   "note": "No prices: use the url field, prices are shown live on Amazon.ae.",
@@ -63,16 +63,16 @@
     }
   ],
   "rotation": {
-    "dayIndex": 20818,
-    "dealOfDay": "roborock-saros-20-sonic",
+    "dayIndex": 20819,
+    "dealOfDay": "galaxy-s26-ultra",
     "trending": [
       "procontroller",
       "iphone-17e",
-      "samsung-odyssey-oled-g6-g60sf",
+      "dell-u2725qe",
       "8bitdo-ultimate-3e",
-      "eufy-video-doorbell-e340",
-      "galaxy-a57",
-      "nothing-phone-4a",
+      "roborock-qrevo-curv-2-pro",
+      "oneplus-15",
+      "galaxy-z-fold8-ultra",
       "meta-quest-3s"
     ]
   },
